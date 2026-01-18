@@ -1,0 +1,55 @@
+========================================
+SOLUTION: Port 8000 is Already in Use
+========================================
+
+The error "WinError 10013" means port 8000 is blocked or already used.
+
+Quick Fix: Use localhost (127.0.0.1) instead of 0.0.0.0
+========================================
+
+Run this command:
+
+cd "GzoneSphere-main\Backend\server"
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+
+If port 8000 is still blocked, use a different port:
+========================================
+
+Option 1: Port 8001
+-------------------
+cd "GzoneSphere-main\Backend\server"
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
+
+Then visit: http://localhost:8001/docs
+
+
+Option 2: Port 8080
+-------------------
+cd "GzoneSphere-main\Backend\server"
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8080
+
+Then visit: http://localhost:8080/docs
+
+
+Option 3: Kill the process using port 8000
+-------------------------------------------
+First, find what's using port 8000:
+netstat -ano | findstr :8000
+
+Then kill it (replace PID with the number from above):
+taskkill /PID <PID> /F
+
+Then try starting the server again.
+
+
+========================================
+RECOMMENDED: Use localhost on port 8000
+========================================
+
+This usually works without admin permissions:
+
+cd "GzoneSphere-main\Backend\server"
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+========================================
